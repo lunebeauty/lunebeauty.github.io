@@ -3,394 +3,146 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lune Beauty | کاتالۆگی شاهانەی جوانکاری</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Lune Beauty</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700;800&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg-pink-soft: #fff3f6;
-      --bg-pink-mid: #f9dbe4;
-      --rose-deep: #b84a6e;
-      --rose-rich: #9c3457;
-      --lemon-soft: #fff5b8;
-      --lemon-accent: #f3cf4c;
-      --surface: rgba(255, 255, 255, 0.88);
-      --text: #2a1720;
-      --muted: #6b4e5a;
-      --border: rgba(184, 74, 110, 0.18);
-      --radius: 22px;
-      --shadow-lux: 0 18px 45px rgba(156, 52, 87, 0.14);
-      --shadow-3d: 0 12px 28px rgba(42, 23, 32, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: 'Noto Naskh Arabic', 'Plus Jakarta Sans', sans-serif;
-      color: var(--text);
-      min-height: 100vh;
-      overflow-x: hidden;
-      background:
-        radial-gradient(circle at 12% 14%, rgba(243, 207, 76, 0.34) 0%, transparent 38%),
-        radial-gradient(circle at 88% 18%, rgba(184, 74, 110, 0.22) 0%, transparent 42%),
-        radial-gradient(circle at 50% 85%, rgba(255, 245, 184, 0.42) 0%, transparent 48%),
-        linear-gradient(155deg, var(--bg-pink-soft) 0%, var(--bg-pink-mid) 52%, #fff8dc 100%);
-      position: relative;
-    }
-
-    .bg-3d-layer { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-    .orb-3d { position: absolute; border-radius: 50%; animation: float3d 12s ease-in-out infinite; }
-    .orb-1 {
-      width: 240px; height: 240px; top: -60px; right: -50px;
-      background: radial-gradient(circle at 30% 28%, #ffffff 0%, #ffc7d8 42%, #d86b8f 88%, #9c3457 100%);
-      opacity: 0.45;
-    }
-    .orb-2 {
-      width: 170px; height: 170px; top: 34%; left: -45px;
-      background: radial-gradient(circle at 32% 30%, #ffffff 0%, #fff4b0 48%, #ecc238 92%);
-      opacity: 0.5; animation-delay: -4s;
-    }
-    .orb-3 {
-      width: 210px; height: 210px; bottom: -70px; right: 12%;
-      background: radial-gradient(circle at 28% 25%, #fff9fb 0%, #f5b4c9 55%, #b84a6e 100%);
-      opacity: 0.35; animation-delay: -8s;
-    }
-    .grid-mesh {
-      position: absolute; inset: 0;
-      background-image:
-        radial-gradient(rgba(184, 74, 110, 0.08) 1.2px, transparent 1.2px),
-        radial-gradient(rgba(243, 207, 76, 0.16) 1px, transparent 1px);
-      background-size: 34px 34px; background-position: 0 0, 17px 17px; opacity: 0.7;
-    }
-    @keyframes float3d {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
-      50% { transform: translate3d(0, -18px, 0) scale(1.04); }
-    }
-
-    .container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; padding: 18px 16px 64px; }
-
-    header {
-      position: sticky; top: 10px; z-index: 40;
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 12px 18px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: var(--shadow-3d);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.22rem; color: var(--rose-rich); }
-    .brand-gem {
-      width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center;
-      background: linear-gradient(135deg, var(--rose-deep), var(--lemon-accent)); color: #fff;
-    }
-    .cart-btn {
-      border: none; border-radius: 999px; padding: 10px 18px;
-      background: linear-gradient(135deg, var(--rose-rich), var(--rose-deep));
-      color: #fff; font-family: inherit; font-weight: 700; cursor: pointer;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .cart-count { background: var(--lemon-soft); color: var(--text); padding: 2px 9px; border-radius: 999px; font-weight: 800; }
-
-    .hero {
-      margin-top: 18px; padding: 44px 24px; border-radius: 32px; text-align: center;
-      background: linear-gradient(145deg, rgba(255,255,255,0.88), rgba(255,230,238,0.84) 55%, rgba(255,246,198,0.88));
-      border: 1px solid rgba(255,255,255,0.95); box-shadow: var(--shadow-lux);
-    }
-    .badge {
-      display: inline-flex; padding: 7px 16px; border-radius: 999px;
-      background: linear-gradient(90deg, #ffe7ee, #fff5bd); color: var(--rose-rich);
-      font-weight: 700; font-size: 0.88rem; margin-bottom: 14px;
-    }
-    .hero h1 { font-size: clamp(1.8rem, 4.3vw, 2.9rem); line-height: 1.3; margin-bottom: 12px; }
-    .hero h1 span { background: linear-gradient(90deg, var(--rose-rich), #d46a3e); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .hero p { max-width: 680px; margin: 0 auto 22px; color: var(--muted); line-height: 1.85; }
-    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 18px; }
-    .btn {
-      border: none; border-radius: 999px; padding: 12px 24px; font-family: inherit; font-weight: 700;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
-    }
-    .btn-primary { background: linear-gradient(135deg, var(--rose-rich), var(--rose-deep)); color: #fff; }
-    .btn-lemon { background: linear-gradient(135deg, var(--lemon-soft), var(--lemon-accent)); color: var(--text); }
-    .delivery-strip {
-      display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-      padding: 10px 16px; border-radius: 18px; background: rgba(255,255,255,0.75);
-      border: 1px dashed rgba(184,74,110,0.35); font-size: 0.9rem; font-weight: 600;
-    }
-    .delivery-pill { background: var(--lemon-soft); padding: 2px 10px; border-radius: 999px; color: var(--rose-rich); font-weight: 800; }
-
-    .quiz-zone {
-      margin-top: 36px; padding: 28px 22px; border-radius: 30px;
-      background: linear-gradient(135deg, #fffdf0 0%, #fff4f7 100%);
-      border: 2px solid rgba(243, 207, 76, 0.75); box-shadow: 0 18px 40px rgba(184,74,110,0.12);
-    }
-    .quiz-zone-tag { display: inline-block; background: var(--rose-rich); color: #fff; padding: 5px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px; }
-    .section-title { font-size: 1.5rem; font-weight: 800; margin-bottom: 6px; }
-    .section-sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 16px; }
-    .quiz-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
-    .quiz-opt {
-      background: #fff; border: 1.5px solid var(--border); border-radius: 18px; padding: 14px 16px;
-      text-align: right; cursor: pointer; font-family: inherit; box-shadow: var(--shadow-3d);
-    }
-    .quiz-opt strong { display: block; color: var(--rose-rich); margin-bottom: 3px; }
-    .quiz-opt span { font-size: 0.85rem; color: var(--muted); }
-    .quiz-opt.active { border-color: var(--rose-rich); background: linear-gradient(135deg, #ffe8ef, #fff9d6); }
-    .quiz-result { display: none; margin-top: 14px; padding: 16px; border-radius: 18px; background: #fff; border: 1px solid var(--border); }
-
-    .catalog-section { margin-top: 42px; }
-    .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
-    .filter-btn {
-      border: 1px solid var(--border); background: rgba(255,255,255,0.85); color: var(--text);
-      padding: 10px 18px; border-radius: 999px; font-family: inherit; font-weight: 700; cursor: pointer;
-    }
-    .filter-btn.active { background: linear-gradient(135deg, var(--rose-rich), var(--rose-deep)); color: #fff; border-color: transparent; }
-
-    .products-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 20px; }
-    .card {
-      background: var(--surface); border: 1px solid rgba(255,255,255,0.9); border-radius: var(--radius);
-      overflow: hidden; box-shadow: var(--shadow-3d); display: flex; flex-direction: column;
-    }
-    .card-img-wrap { height: 220px; background: linear-gradient(135deg, #ffe7ee, #fff7cc); display: flex; align-items: center; justify-content: center; }
-    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    .img-placeholder { text-align: center; padding: 16px; color: var(--rose-rich); font-weight: 700; font-size: 0.92rem; }
-    .card-body { padding: 18px; display: flex; flex-direction: column; flex: 1; gap: 8px; }
-    .card-cat { font-size: 0.8rem; font-weight: 700; color: #8c6b00; background: var(--lemon-soft); align-self: flex-start; padding: 3px 11px; border-radius: 999px; }
-    .card-title { font-size: 1.1rem; font-weight: 800; }
-    .card-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.65; flex: 1; }
-    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
-    .price { font-weight: 800; color: var(--rose-rich); background: #ffe6ee; padding: 6px 12px; border-radius: 999px; font-size: 0.92rem; }
-    .add-btn { border: none; border-radius: 999px; padding: 9px 16px; background: linear-gradient(135deg, var(--rose-rich), var(--rose-deep)); color: #fff; font-family: inherit; font-weight: 700; cursor: pointer; }
-
-    .catalog-contact {
-      margin-top: 26px; padding: 22px; border-radius: 24px;
-      background: rgba(255,255,255,0.9); border: 1px solid var(--border); box-shadow: var(--shadow-3d);
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 10px; }
-    .contact-chip {
-      text-decoration: none; padding: 10px 16px; border-radius: 999px; font-weight: 700; font-size: 0.9rem;
-      color: var(--text); background: linear-gradient(135deg, #fff5f8, #fff8d6); border: 1px solid rgba(184,74,110,0.22);
-    }
-
-    .showcase-section {
-      margin-top: 44px; padding: 30px 22px; border-radius: 32px;
-      background: linear-gradient(150deg, rgba(156,52,87,0.95), rgba(184,74,110,0.92) 60%, rgba(212,146,46,0.9));
-      color: #fff; box-shadow: 0 22px 48px rgba(156,52,87,0.26);
-    }
-    .showcase-section .section-title { color: #fff; }
-    .showcase-section .section-sub { color: #fff7d6; }
-    .showcase-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-    .showcase-card { background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.28); border-radius: 22px; padding: 20px; }
-    .showcase-tag { display: inline-block; background: var(--lemon-soft); color: var(--text); font-weight: 800; font-size: 0.78rem; padding: 3px 11px; border-radius: 999px; margin-bottom: 10px; }
-    .showcase-card h3 { font-size: 1.06rem; margin-bottom: 8px; }
-    .showcase-card p { font-size: 0.9rem; line-height: 1.7; color: #fff4f8; }
-
-    .drawer-backdrop { position: fixed; inset: 0; background: rgba(42,23,32,0.45); display: none; justify-content: flex-end; z-index: 80; }
-    .drawer-backdrop.open { display: flex; }
-    .drawer { width: min(420px, 100%); height: 100%; background: #fff9fb; padding: 22px; display: flex; flex-direction: column; gap: 14px; overflow-y: auto; }
-    .drawer-head { display: flex; justify-content: space-between; align-items: center; }
-    .cart-item { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 12px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .qty-controls { display: flex; align-items: center; gap: 6px; }
-    .qty-btn { width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border); background: #fff; font-weight: 800; cursor: pointer; }
-    .field { width: 100%; padding: 11px 14px; border-radius: 14px; border: 1px solid var(--border); font-family: inherit; margin-bottom: 10px; }
-    footer { text-align: center; margin-top: 34px; color: var(--muted); font-size: 0.9rem; }
+    :root { --bg:#fdf7f9; --rose:#a8385b; --rose-soft:#fbe7ee; --lemon:#fff2a6; --gold:#cfa63a; --ink:#26161d; --muted:#6b525c; --line:#edd5de; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:'Noto Naskh Arabic','Plus Jakarta Sans',sans-serif; background:radial-gradient(circle at 15% 10%,rgba(255,242,166,.55),transparent 42%),var(--bg); color:var(--ink); }
+    .wrap { max-width:980px; margin:0 auto; padding:14px 14px 48px; }
+    header { position:sticky; top:10px; z-index:20; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 16px; border-radius:999px; background:#fff; border:1px solid var(--line); }
+    .brand { font-weight:800; color:var(--rose); white-space:nowrap; }
+    .cart-btn { border:none; border-radius:999px; padding:8px 14px; background:var(--rose); color:#fff; font-family:inherit; font-weight:700; cursor:pointer; white-space:nowrap; }
+    .hero { margin-top:16px; padding:32px 18px; border-radius:26px; text-align:center; background:linear-gradient(150deg,#fff,var(--rose-soft) 60%,#fff9d8); border:1px solid var(--line); }
+    .hero h1 { font-size:clamp(1.5rem,4.5vw,2.4rem); margin-bottom:10px; }
+    .hero p { color:var(--muted); max-width:580px; margin:0 auto 18px; line-height:1.8; }
+    .btn { border:none; border-radius:999px; padding:11px 20px; font-family:inherit; font-weight:700; text-decoration:none; cursor:pointer; display:inline-block; }
+    .btn-rose { background:var(--rose); color:#fff; }
+    .btn-lemon { background:var(--lemon); color:var(--ink); }
+    .box { margin-top:24px; padding:20px; border-radius:24px; background:#fff; border:1px solid var(--line); }
+    .quiz-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px; margin-top:12px; }
+    .q-btn { padding:13px; border-radius:16px; border:1px solid var(--line); background:var(--bg); font-family:inherit; text-align:right; cursor:pointer; font-weight:700; }
+    .q-btn.active { background:var(--rose); color:#fff; border-color:var(--rose); }
+    .q-res { display:none; margin-top:12px; padding:12px 14px; border-radius:14px; background:#fffbe0; border:1px solid var(--gold); }
+    .cats { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; }
+    .cat { padding:8px 15px; border-radius:999px; border:1px solid var(--line); background:#fff; font-family:inherit; font-weight:700; cursor:pointer; }
+    .cat.active { background:var(--rose); color:#fff; border-color:var(--rose); }
+    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(230px,1fr)); gap:14px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:20px; overflow:hidden; display:flex; flex-direction:column; }
+    .thumb { aspect-ratio:4/5; background:var(--rose-soft); display:flex; align-items:center; justify-content:center; }
+    .thumb img { width:100%; height:100%; object-fit:cover; }
+    .c-body { padding:14px; display:flex; flex-direction:column; flex:1; gap:6px; }
+    .c-foot { display:flex; justify-content:space-between; align-items:center; margin-top:auto; }
+    /* Final Contact Card matching your image */
+    .lune-end { margin-top:28px; padding:26px 18px; border-radius:28px; text-align:center; background:linear-gradient(180deg,#fff9fb 0%,#fbe8ef 55%,#fff7db 100%); border:1.5px solid var(--line); box-shadow:0 14px 32px rgba(168,56,91,.09); }
+    .ribbon { display:inline-block; padding:9px 22px; border-radius:999px; background:linear-gradient(90deg,#f5cad8,#fff3b5,#f5cad8); color:var(--rose); font-weight:800; margin-bottom:10px; }
+    .end-sub { color:var(--muted); font-size:.94rem; margin-bottom:16px; }
+    .pill-list { max-width:440px; margin:0 auto; display:flex; flex-direction:column; gap:10px; }
+    .pill-link { display:flex; align-items:center; justify-content:space-between; gap:10px; text-decoration:none; color:var(--ink); font-weight:700; padding:12px 18px; border-radius:999px; background:#fff; border:2px solid #eab7c8; box-shadow:0 5px 14px rgba(168,56,91,.08); }
+    .pill-link.gold { border-color:var(--gold); background:#fffdf0; }
+    .pill-val { direction:ltr; unicode-bidi:isolate; font-weight:800; }
+    .end-foot { margin-top:20px; padding-top:14px; border-top:1px dashed var(--gold); color:var(--muted); font-size:.88rem; }
+    .drawer { position:fixed; inset:0; background:rgba(0,0,0,.4); display:none; justify-content:flex-end; z-index:50; }
+    .drawer.open { display:flex; }
+    .panel { width:min(380px,100%); height:100%; background:#fff; padding:18px; display:flex; flex-direction:column; gap:10px; overflow:auto; }
+    .inp { width:100%; padding:10px 12px; border-radius:12px; border:1px solid var(--line); font-family:inherit; }
   </style>
 </head>
 <body>
-  <div class="bg-3d-layer" aria-hidden="true">
-    <div class="orb-3d orb-1"></div>
-    <div class="orb-3d orb-2"></div>
-    <div class="orb-3d orb-3"></div>
-    <div class="grid-mesh"></div>
-  </div>
-
-  <div class="container">
+  <div class="wrap">
     <header>
-      <div class="brand"><span class="brand-gem">✦</span><span>Lune Beauty</span></div>
-      <button class="cart-btn" onclick="toggleCart(true)">
-        <span>سەبەتەی شاهانە</span>
-        <span class="cart-count" id="cartCount">0</span>
-      </button>
+      <div class="brand">♛ Lune Beauty</div>
+      <button class="cart-btn" onclick="toggleCart(true)">سەبەتە (<span id="count">0</span>)</button>
     </header>
 
     <section class="hero">
-      <div class="badge">✨ کۆلێکشنی شاهانەی Lune Beauty • درەوشانەوەی بێ کۆتا</div>
-      <h1>جوانی ڕاستەقینە لە <span>بەرکەوتنی یەکەمەوە</span> دەست پێ دەکات</h1>
-      <p>فۆرمولای تایبەت و هەڵبژێردراو بۆ <strong>چاودێری پێست</strong>، <strong>مەکیاجی لاکژەری</strong> و <strong>خزمەتی قژ</strong>.</p>
-      <div class="hero-actions">
-        <a href="#catalog" class="btn btn-primary">بەرهەمەکان ببینە</a>
-        <a href="#skin-quiz" class="btn btn-lemon">شیکاری پێستی خۆت بکە</a>
-      </div>
-      <div class="delivery-strip">
-        <span>🚀 گەیاندنی خێرا و پارێزراو:</span>
-        <span class="delivery-pill">بۆ هەموو شارەکان لە ماوەی ٢٤–٤٨ کاتژمێر</span>
-        <span>• پشکنین پێش وەرگرتن</span>
-      </div>
+      <h1>جوانی ڕاستەقینە لە Lune Beauty</h1>
+      <p>چاودێری پێست، مەکیاج و قژ — گەیاندنی خێرا بۆ هەموو شارەکان لە ماوەی ٢٤–٤٨ کاتژمێر.</p>
+      <a href="#catalog" class="btn btn-rose">بەرهەمەکان</a>
+      <a href="#quiz" class="btn btn-lemon">شیکاری پێست</a>
     </section>
 
-    <section id="skin-quiz" class="quiz-zone">
-      <span class="quiz-zone-tag">🧪 بەشی جیاکراوەی شیکاری پێست (تێستی تایبەت)</span>
-      <h2 class="section-title">شیکاری پێستی خۆت بکە</h2>
-      <p class="section-sub">دۆخی پێستت هەڵبژێرە تا ڕۆتینی گونجاوی Lune Beautyت پێ بڵێین.</p>
-      <div class="quiz-grid" id="quizOptions">
-        <button class="quiz-opt" onclick="selectSkin('dry', this)"><strong>پێستی وشک و تینووی شێداری</strong><span>پێویستی بە سێرۆمی قووڵ و زەیتی خۆراکدەر هەیە</span></button>
-        <button class="quiz-opt" onclick="selectSkin('oily', this)"><strong>پێستی چەور و بریقەدار</strong><span>پێویستی بە هاوسەنگی چەوری و فۆرمولای سووک هەیە</span></button>
-        <button class="quiz-opt" onclick="selectSkin('combo', this)"><strong>پێستی تێکەڵ و هەستیار</strong><span>پێویستی بە هێورکەرەوە و درەوشانەوەی نەرم هەیە</span></button>
+    <section id="quiz" class="box">
+      <h2>شیکاری پێستی خۆت بکە</h2>
+      <div class="quiz-grid">
+        <button class="q-btn" onclick="pickQuiz('dry',this)">پێستی وشک</button>
+        <button class="q-btn" onclick="pickQuiz('oily',this)">پێستی چەور</button>
+        <button class="q-btn" onclick="pickQuiz('combo',this)">پێستی تێکەڵ</button>
       </div>
-      <div class="quiz-result" id="quizResult"></div>
+      <div class="q-res" id="qRes"></div>
     </section>
 
-    <section id="catalog" class="catalog-section">
-      <h2 class="section-title">کۆلێکشنی تایبەتی Lune Beauty</h2>
-      <p class="section-sub">تەنها سێ پۆلێنی سەرەکی: چاودێری پێست، مەکیاج، و قژ.</p>
-      <div class="filters">
-        <button class="filter-btn active" onclick="filterProducts('all', this)">هەموو</button>
-        <button class="filter-btn" onclick="filterProducts('skincare', this)">چاودێری پێست</button>
-        <button class="filter-btn" onclick="filterProducts('makeup', this)">مەکیاج</button>
-        <button class="filter-btn" onclick="filterProducts('hair', this)">قژ</button>
+    <section id="catalog" class="box">
+      <h2>بەرهەمەکان</h2>
+      <div class="cats">
+        <button class="cat active" onclick="setCat('all',this)">هەموو</button>
+        <button class="cat" onclick="setCat('skincare',this)">چاودێری پێست</button>
+        <button class="cat" onclick="setCat('makeup',this)">مەکیاج</button>
+        <button class="cat" onclick="setCat('hair',this)">قژ</button>
       </div>
-      <div class="products-grid" id="productsGrid"></div>
-
-      <div class="catalog-contact">
-        <div>
-          <strong style="font-size:1.05rem; color:var(--rose-rich);">پەیوەندیی ڕاستەوخۆ و داواکاریی خێرا</strong>
-          <p style="font-size:0.9rem; color:var(--muted);">بۆ ڕاوێژی پێست، داواکاری تایبەت یان بەدواداچوونی گەیاندن:</p>
-        </div>
-        <div class="contact-links">
-          <a class="contact-chip" href="https://wa.me/9647702132299" target="_blank" rel="noopener">📱 واتسئەپ: 0770 213 2299</a>
-          <a class="contact-chip" href="mailto:llune.beautyy@gmail.com">✉️ llune.beautyy@gmail.com</a>
-          <a class="contact-chip" href="https://instagram.com/lune_beautty" target="_blank" rel="noopener">📸 ئینستاگرام: @lune_beautty</a>
-          <a class="contact-chip" href="https://www.tiktok.com/@lune_beautty" target="_blank" rel="noopener">🎵 تیکتۆک: @lune_beautty</a>
-        </div>
-      </div>
+      <div class="grid" id="grid"></div>
     </section>
 
-    <section class="showcase-section">
-      <span class="showcase-tag">👑 ئەزموونی شاهانە • نموونەی کارەکان</span>
-      <h2 class="section-title">دەرەنجامی ڕاستەقینەی کڕیارانی Lune</h2>
-      <p class="section-sub">بەشێک لەو ئەزموونە تایبەتانەی کە بە کۆلێکشنی سکین کێر، مەکیاج و قژمان بەدەست هاتوون.</p>
-      <div class="showcase-grid">
-        <div class="showcase-card"><span class="showcase-tag">چاودێری پێست • ١٤ ڕۆژ</span><h3>درەوشانەوەی شووشەیی</h3><p>کەمبوونەوەی ماندوێتی و وشکیی پێست دوای دوو هەفتە بەکارهێنانی بەردەوام.</p></div>
-        <div class="showcase-card"><span class="showcase-tag">مەکیاج • ١٢ کاتژمێر جێگیر</span><h3>لێوی مەخمەلی بێ چرچبوون</h3><p>ڕەنگی پەمەیی-کۆپەری لاکژەری بە شێداریی بەردەوام بەبێ وشکبوونەوە.</p></div>
-        <div class="showcase-card"><span class="showcase-tag">قژ • نەرمیی ئاوریشمی</span><h3>گەڕانەوەی بریقە و هێز</h3><p>کەمکردنەوەی ئاڵۆزی و وشکبوونەوەی سەر تاڵەکانی قژ لە یەکەم هەفتەدا.</p></div>
+    <section class="lune-end">
+      <div class="ribbon">✦ پەیوەندیی ڕاستەوخۆ و داواکاریی خێرا ✦</div>
+      <p class="end-sub">بۆ ڕاوێژی پێست، داواکاری تایبەت یان بەدواداچوونی گەیاندن:</p>
+      <div class="pill-list">
+        <a class="pill-link" href="https://wa.me/9647702132299" target="_blank" rel="noopener"><span>📱 واتسئەپ:</span><span class="pill-val">0770 213 2299</span></a>
+        <a class="pill-link" href="mailto:llune.beautyy@gmail.com"><span>✉️ ئیمەیڵ:</span><span class="pill-val">llune.beautyy@gmail.com</span></a>
+        <a class="pill-link gold" href="https://instagram.com/lune_beautty" target="_blank" rel="noopener"><span>📸 ئینستاگرام:</span><span class="pill-val">@lune_beautty</span></a>
+        <a class="pill-link" href="https://www.tiktok.com/@lune_beautty" target="_blank" rel="noopener"><span>🎵 تیکتۆک:</span><span class="pill-val">@lune_beautty</span></a>
       </div>
+      <div class="end-foot">♛ Lune Beauty • ٢٠٢٦<br>گەیاندنی خێرا بۆ هەموو کوردستان و عێراق</div>
     </section>
-
-    <footer>Lune Beauty © 2026 • گەیاندنی خێرا بۆ هەموو کوردستان و عێراق</footer>
   </div>
 
-  <div class="drawer-backdrop" id="cartBackdrop" onclick="if(event.target===this)toggleCart(false)">
-    <div class="drawer">
-      <div class="drawer-head"><h3>سەبەتەی داواکاری</h3><button class="qty-btn" onclick="toggleCart(false)">✕</button></div>
-      <div id="cartItems"></div>
-      <div style="font-weight:800; font-size:1.05rem;">کۆی گشتی: <span id="cartTotal">0</span> د.ع</div>
-      <input class="field" id="customerName" placeholder="ناوی سیانی" />
-      <input class="field" id="customerPhone" placeholder="ژمارەی مۆبایل" />
-      <input class="field" id="customerCity" placeholder="شار و ناونیشانی گەیاندنی خێرا" />
-      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="checkoutWhatsApp()">ناردنی داواکاری بۆ واتسئەپ</button>
+  <div class="drawer" id="drawer" onclick="if(event.target===this)toggleCart(false)">
+    <div class="panel">
+      <h3>سەبەتە</h3>
+      <div id="items"></div>
+      <div>کۆی گشتی: <strong id="total">0</strong> د.ع</div>
+      <input class="inp" id="name" placeholder="ناو" />
+      <input class="inp" id="phone" placeholder="مۆبایل" />
+      <input class="inp" id="city" placeholder="شار و ناونیشان" />
+      <button class="btn btn-rose" onclick="orderWA()">ناردن بۆ واتسئەپ</button>
     </div>
   </div>
 
   <script>
-    const WHATSAPP_NUMBER = "9647702132299";
-
-    // لێرە ناو، نرخ، وەسف و ناوی وێنەی کاڵاکانی خۆت بنووسە
+    const WA = "9647702132299";
     const products = [
-      { id: 1, name: "ناوی بەرهەمی ١", category: "skincare", categoryLabel: "چاودێری پێست", price: 0, desc: "زانیاری و وەسفی ڕاستەقینەی بەرهەم لێرە بنووسە.", image: "product1.jpg" },
-      { id: 2, name: "ناوی بەرهەمی ٢", category: "makeup", categoryLabel: "مەکیاج", price: 0, desc: "زانیاری و وەسفی ڕاستەقینەی بەرهەم لێرە بنووسە.", image: "product2.jpg" },
-      { id: 3, name: "ناوی بەرهەمی ٣", category: "hair", categoryLabel: "قژ", price: 0, desc: "زانیاری و وەسفی ڕاستەقینەی بەرهەم لێرە بنووسە.", image: "product3.jpg" }
+      { id:1, name:"بەرهەمی ١", cat:"skincare", price:0, desc:"وەسفی بەرهەم", img:"img1.jpg" },
+      { id:2, name:"بەرهەمی ٢", cat:"makeup", price:0, desc:"وەسفی بەرهەم", img:"img2.jpg" },
+      { id:3, name:"بەرهەمی ٣", cat:"hair", price:0, desc:"وەسفی بەرهەم", img:"img3.jpg" }
     ];
+    const tips = { dry:"سێرۆمی شێدارکەر + خزمەتی قژ.", oily:"فۆرمولای سووک و هاوسەنگ.", combo:"تێکەڵەی هێورکەرەوە و درەوشانەوە." };
+    let cat="all", cart=[];
+    const fmt = n => Number(n).toLocaleString("en-US")+" د.ع";
 
-    const skinAdvice = {
-      dry: "پێشنیاری شاهانە: ڕۆتینی شێدارکردنەوەی قووڵ لە کۆلێکشنی <strong>چاودێری پێست</strong> و <strong>قژ</strong>.",
-      oily: "پێشنیاری شاهانە: فۆرمولای هاوسەنگ لە <strong>چاودێری پێست</strong> لەگەڵ <strong>مەکیاج</strong>.",
-      combo: "پێشنیاری شاهانە: تێکەڵەی هێورکەرەوەی <strong>چاودێری پێست</strong> و درەوشانەوەی <strong>مەکیاج</strong>."
-    };
-
-    let currentFilter = "all", cart = [];
-    const formatIQD = n => Number(n).toLocaleString("en-US") + " د.ع";
-
-    function renderProducts() {
-      const grid = document.getElementById("productsGrid");
-      const list = currentFilter === "all" ? products : products.filter(p => p.category === currentFilter);
-      grid.innerHTML = list.map(p => `
+    function draw(){
+      const list = cat==="all" ? products : products.filter(p=>p.cat===cat);
+      grid.innerHTML = list.map(p=>`
         <article class="card">
-          <div class="card-img-wrap">
-            <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-            <div class="img-placeholder" style="display:none;">${p.name}<br><small>(${p.image})</small></div>
-          </div>
-          <div class="card-body">
-            <span class="card-cat">${p.categoryLabel}</span>
-            <h3 class="card-title">${p.name}</h3>
-            <p class="card-desc">${p.desc}</p>
-            <div class="card-footer">
-              <span class="price">${formatIQD(p.price)}</span>
-              <button class="add-btn" onclick="addToCart(${p.id})">+ سەبەتە</button>
-            </div>
-          </div>
-        </article>
-      `).join("");
+          <div class="thumb"><img src="${p.img}" alt="${p.name}" onerror="this.outerHTML='<span>${p.name}</span>'"></div>
+          <div class="c-body"><strong>${p.name}</strong><small style="color:var(--muted)">${p.desc}</small>
+          <div class="c-foot"><span>${fmt(p.price)}</span><button class="btn btn-rose" style="padding:6px 12px" onclick="add(${p.id})">+</button></div></div>
+        </article>`).join("");
     }
-
-    function filterProducts(cat, btn) {
-      currentFilter = cat;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderProducts();
+    function setCat(c,b){ cat=c; document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active")); b.classList.add("active"); draw(); }
+    function pickQuiz(k,b){ document.querySelectorAll(".q-btn").forEach(x=>x.classList.remove("active")); b.classList.add("active"); qRes.style.display="block"; qRes.textContent=tips[k]; }
+    function add(id){ const p=products.find(x=>x.id===id), f=cart.find(x=>x.id===id); f?f.qty++:cart.push({...p,qty:1}); drawCart(); toggleCart(true); }
+    function drawCart(){
+      count.textContent = cart.reduce((s,i)=>s+i.qty,0);
+      total.textContent = cart.reduce((s,i)=>s+i.price*i.qty,0).toLocaleString("en-US");
+      items.innerHTML = cart.map(i=>`<div style="display:flex;justify-content:space-between"><span>${i.name} (${i.qty}x)</span><span>${fmt(i.price*i.qty)}</span></div>`).join("") || "بەتاڵە";
     }
-
-    function selectSkin(type, btn) {
-      document.querySelectorAll(".quiz-opt").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      const box = document.getElementById("quizResult");
-      box.style.display = "block";
-      box.innerHTML = skinAdvice[type];
+    function toggleCart(o){ drawer.classList.toggle("open",o); }
+    function orderWA(){
+      if(!cart.length) return;
+      const lines = cart.map(i=>`• ${i.name} (${i.qty}x)`).join("%0A");
+      window.open(`https://wa.me/${WA}?text=Lune Beauty:%0A${lines}%0Aناو:${name.value}%0Aمۆبایل:${phone.value}%0Aناونیشان:${city.value}`,"_blank");
     }
-
-    function addToCart(id) {
-      const prod = products.find(p => p.id === id);
-      const found = cart.find(i => i.id === id);
-      if (found) found.qty += 1; else cart.push({ ...prod, qty: 1 });
-      renderCart(); toggleCart(true);
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
-      renderCart();
-    }
-
-    function renderCart() {
-      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
-      document.getElementById("cartTotal").textContent = cart.reduce((s, i) => s + i.price * i.qty, 0).toLocaleString("en-US");
-      const wrap = document.getElementById("cartItems");
-      if (!cart.length) { wrap.innerHTML = "<p style='color:var(--muted);'>سەبەتەکەت هێشتا بەتاڵە.</p>"; return; }
-      wrap.innerHTML = cart.map(i => `
-        <div class="cart-item">
-          <div><strong>${i.name}</strong><div style="font-size:0.85rem; color:var(--muted);">${formatIQD(i.price)}</div></div>
-          <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
-            <span>${i.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
-          </div>
-        </div>
-      `).join("");
-    }
-
-    function toggleCart(open) { document.getElementById("cartBackdrop").classList.toggle("open", open); }
-
-    function checkoutWhatsApp() {
-      if (!cart.length) return alert("تکایە سەرەتا بەرهەمێک بخەرە ناو سەبەتە.");
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const city = document.getElementById("customerCity").value.trim();
-      const lines = cart.map(i => `• ${i.name} (${i.qty}x) = ${formatIQD(i.price * i.qty)}`).join("%0A");
-      const total = cart.reduce((s, i) => s + i.price * i.qty, 0).toLocaleString("en-US");
-      const msg = `داواکاری نوێ لە Lune Beauty:%0A${lines}%0Aکۆی گشتی: ${total} د.ع%0Aناو: ${name}%0Aمۆبایل: ${phone}%0Aناونیشانی گەیاندن: ${city}`;
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
-    }
-
-    renderProducts(); renderCart();
+    draw(); drawCart();
   </script>
 </body>
 </html>
