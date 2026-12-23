@@ -6,16 +6,17 @@
   <title>Lune Beauty | کاتالۆگ و جوانکاری</title>
   <style>
         :root {
-      --bg: #f6efe9;
+      --bg: #faf5f2;
       --surface: #ffffff;
-      --primary: #8c4a32;
-      --primary-light: #ead7ce;
-      --bronze: #8c8737;
-      --text: #241b18;
-      --muted: #5c4d47;
-      --border: #dcc7be;
+      --primary: #b15d57;
+      --primary-light: #fbe6e4;
+      --bronze: #8d9e6b;
+      --text: #2a2422;
+      --muted: #665b57;
+      --border: #e6d8d3;
       --radius: 18px;
-      --shadow: 0 8px 24px rgba(36, 27, 24, 0.08);
+      --shadow: 0 8px 24px rgba(177, 93, 87, 0.12);
+    }
     }
   
 
@@ -94,14 +95,31 @@
       font-size: 0.85rem;
       font-weight: 700;
       margin-bottom: 14px;
-    }     .hero {
-      background: linear-gradient(135deg, #f9f3f0 0%, #ecebd2 100%);
+    }         .hero {
+      background: linear-gradient(135deg, #fbe6e4 0%, #e7eedc 100%);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 36px 20px;
       text-align: center;
       box-shadow: var(--shadow);
       margin-top: 12px;
+    }
+    .cart-btn, .add-btn, .btn, .filter-btn.active, .quiz-opt.selected {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .card-cat {
+      font-size: 0.8rem;
+      color: var(--bronze);
+      font-weight: 700;
+    }
+    .price {
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-light);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
     }
     .hero h1 { font-size: 1.9rem; margin-bottom: 10px; color: var(--text); }
     .hero p { max-width: 600px; margin: 0 auto 20px; color: var(--muted); }
