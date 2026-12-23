@@ -3,41 +3,607 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Lune Beauty</title>
+  <title>Lune Beauty | کاتالۆگ و جوانکاری</title>
   <style>
+    :root {
+      --bg: #fdf6f7;
+      --surface: #ffffff;
+      --primary: #8c3b52;
+      --primary-light: #f6e4e9;
+      --bronze: #b08968;
+      --text: #2b1d22;
+      --muted: #6e5a61;
+      --border: #eedce1;
+      --radius: 18px;
+      --shadow: 0 8px 24px rgba(140, 59, 82, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, sans-serif;
-      margin: 0;
-      background: #faf4f5;
-      color: #2b1d22;
-      text-align: center;
-      padding: 32px 16px;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
     }
-    .card {
-      max-width: 460px;
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+    .nav {
+      max-width: 1100px;
       margin: auto;
-      background: #fff;
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .cart-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .cart-count {
+      background: #fff;
+      color: var(--primary);
+      border-radius: 999px;
+      padding: 1px 8px;
+      font-size: 0.85rem;
+    }
+
+    /* Sections */
+    .container { max-width: 1100px; margin: auto; padding: 24px 16px; }
+    .hero {
+      background: linear-gradient(135deg, #fff5f7 0%, #f7e6ea 100%);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 36px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      margin-top: 12px;
+    }
+    .badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 1.9rem; margin-bottom: 10px; color: var(--text); }
+    .hero p { max-width: 600px; margin: 0 auto 20px; color: var(--muted); }
     .btn {
       display: inline-block;
-      margin-top: 16px;
-      padding: 12px 22px;
+      padding: 12px 24px;
       border-radius: 999px;
-      background: #8c3b52;
+      background: var(--primary);
       color: #fff;
       text-decoration: none;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      margin-right: 8px;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 34px 0 18px;
+    }
+    .section-title h2 { font-size: 1.5rem; margin-bottom: 6px; }
+    .section-title p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Filters */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Products Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+    }
+    .card-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.95rem;
+      overflow: hidden;
+    }
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-cat { font-size: 0.8rem; color: var(--bronze); font-weight: 700; }
+    .card-title { font-size: 1.05rem; font-weight: 800; margin: 4px 0; }
+    .card-desc { font-size: 0.88rem; color: var(--muted); margin-bottom: 12px; flex: 1; }
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .price { font-weight: 800; color: var(--primary); }
+    .add-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Skin Test Box */
+    .quiz-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 24px 18px;
+      box-shadow: var(--shadow);
+      max-width: 700px;
+      margin: auto;
+    }
+    .quiz-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 18px;
+    }
+    .quiz-opt {
+      padding: 8px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .quiz-opt.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .quiz-result {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      color: var(--text);
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Cart Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(43, 29, 34, 0.5);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 200;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      max-width: 520px;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 24px 24px 0 0;
+      padding: 20px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      background: var(--bg);
+      border: none;
+      border-radius: 999px;
+      width: 34px;
+      height: 34px;
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .qty-btn {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
       font-weight: bold;
+      cursor: pointer;
+    }
+    .form-group { margin-top: 12px; }
+    .form-group label { display: block; font-size: 0.88rem; font-weight: 700; margin-bottom: 4px; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.1rem;
+      font-weight: 800;
+      margin: 16px 0;
+      color: var(--primary);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 40px;
+      padding: 16px;
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1>Lune Beauty</h1>
-    <p>کاتالۆگی پرۆدەکتەکان و داواکاری ڕاستەوخۆ لە ڕێگەی واتسئەپ.</p>
-    <a class="btn" href="https://wa.me/9647702132299" target="_blank" rel="noopener">داواکردن لە واتسئەپ</a>
+
+  <!-- Header -->
+  <header>
+    <div class="nav">
+      <a href="#" class="brand">Lune Beauty</a>
+      <button class="cart-btn" onclick="openCart()">
+        سەبەتە <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <span class="badge">✨ کۆلێکشنی نوێی Lune Beauty</span>
+      <h1>درەوشانەوەیەک کە شایستەی خۆتیت</h1>
+      <p>هەموو بەرهەمەکان بە وردبینی هەڵبژێردراون بۆ پاراستنی پێست و جوانییەکی سروشتی. ڕاستەوخۆ داواکاری بنێرە بۆ واتسئەپ.</p>
+      <a href="#products" class="btn">سەیری بەرهەمەکان بکە</a>
+      <a href="#skin-test" class="btn btn-outline">تێستی پێست</a>
+    </section>
+
+    <!-- Products -->
+    <section id="products">
+      <div class="section-title">
+        <h2>بەرهەمەکانی Lune</h2>
+        <p>پۆلێن هەڵبژێرە و کاڵاکانت بخە ناو سەبەتەی داواکاری</p>
+      </div>
+
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterProducts('all', this)">هەموو</button>
+        <button class="filter-btn" onclick="filterProducts('skincare', this)">چاودێری پێست</button>
+        <button class="filter-btn" onclick="filterProducts('makeup', this)">مکیاج</button>
+        <button class="filter-btn" onclick="filterProducts('hair', this)">قژ</button>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </section>
+
+    <!-- Skin Test -->
+    <section id="skin-test">
+      <div class="section-title">
+        <h2>تێستی دیاریکردنی جۆری پێست</h2>
+        <p>جۆری پێستت هەڵبژێرە تا باشترین پێشنیارت پێ بدەین</p>
+      </div>
+      <div class="quiz-box">
+        <strong>١. جۆری پێستت چییە؟</strong>
+        <div class="quiz-options" id="skinTypeOpts">
+          <button class="quiz-opt" onclick="selectOpt('type', 'چەور', this)">چەور</button>
+          <button class="quiz-opt" onclick="selectOpt('type', 'وشک', this)">وشک</button>
+          <button class="quiz-opt" onclick="selectOpt('type', 'تێکەڵ', this)">تێکەڵ</button>
+          <button class="quiz-opt" onclick="selectOpt('type', 'هەستیار', this)">هەستیار</button>
+        </div>
+
+        <strong>٢. ئامانجی سەرەکیت چییە؟</strong>
+        <div class="quiz-options" id="skinGoalOpts">
+          <button class="quiz-opt" onclick="selectOpt('goal', 'ڕۆشنکردنەوە', this)">ڕۆشنکردنەوە</button>
+          <button class="quiz-opt" onclick="selectOpt('goal', 'شێدارکردنەوە', this)">شێدارکردنەوە</button>
+          <button class="quiz-opt" onclick="selectOpt('goal', 'مکیاجی نەرم', this)">مکیاجی نەرم</button>
+        </div>
+
+        <button class="btn" onclick="showRecommendation()">پێشنیارەکانم ببینە</button>
+        <div class="quiz-result" id="quizResult"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 Lune Beauty — هەموو مافێک پارێزراوە
+  </footer>
+
+  <!-- Cart & Checkout Modal -->
+  <div class="modal-backdrop" id="cartModal" onclick="if(event.target===this) closeCart()">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>سەبەتە و تەواوکردنی داواکاری</h3>
+        <button class="close-btn" onclick="closeCart()">✕</button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="total-row">
+        <span>کۆی گشتی:</span>
+        <span id="cartTotal">0 د.ع</span>
+      </div>
+
+      <div class="form-group">
+        <label>ناوی سیانی *</label>
+        <input type="text" id="custName" placeholder="ناوی تەواوت بنووسە" />
+      </div>
+      <div class="form-group">
+        <label>ژمارەی مۆبایل *</label>
+        <input type="tel" id="custPhone" placeholder="07XX XXX XXXX" />
+      </div>
+      <div class="form-group">
+        <label>شار و ناونیشان *</label>
+        <input type="text" id="custAddress" placeholder="نموونە: سلێمانی - گەڕەکی ..." />
+      </div>
+      <div class="form-group">
+        <label>شێوازی پارەدان</label>
+        <select id="payMethod">
+          <option value="لە کاتی گەیاندن (Cash)">لە کاتی گەیاندن (Cash)</option>
+          <option value="فاستپەی / حەواڵە">فاستپەی / حەواڵە</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>تێبینی (ئارەزوومەندانە)</label>
+        <textarea id="custNote" rows="2" placeholder="هەر تێبینییەکت هەیە..."></textarea>
+      </div>
+
+      <button class="btn" style="width:100%; margin-top:16px;" onclick="sendToWhatsApp()">
+        ناردنی داواکاری بۆ واتسئەپ
+      </button>
+    </div>
   </div>
+
+  <script>
+    // ======= ١. ژمارەی واتسئەپەکەی خۆت لێرە دابنێ (بێ + و بێ سفری سەرەتا) =======
+    const WHATSAPP_NUMBER = "9647700000000";
+
+    // ======= ٢. لیستی کاڵاکانت لێرە زیاد بکە یان بیگۆڕە =======
+    const products = [
+      {
+        id: 1,
+        name: "سێرۆمی ڕۆشنکەرەوە",
+        category: "skincare",
+        categoryLabel: "چاودێری پێست",
+        price: 25000,
+        desc: "بۆ درەوشانەوەی پێست و شێدارکردنەوەی قووڵ، 30ml.",
+        image: "" // ئەگەر وێنەت بار کرد بنووسە: "serum.jpg"
+      },
+      {
+        id: 2,
+        name: "سووراوی مەخمەلی Lune",
+        category: "makeup",
+        categoryLabel: "مکیاج",
+        price: 15000,
+        desc: "مانەوەی درێژخایەن بە ڕەنگی پەمەیی نەرم.",
+        image: ""
+      },
+      {
+        id: 3,
+        name: "شامپۆی کیراتین",
+        category: "hair",
+        categoryLabel: "قژ",
+        price: 20000,
+        desc: "بۆ بەهێزکردن و نەرمکردنی قژی وشک و ماندوو.",
+        image: ""
+      },
+      {
+        id: 4,
+        name: "شێدارکەرەوەی ڕۆژانە",
+        category: "skincare",
+        categoryLabel: "چاودێری پێست",
+        price: 18000,
+        desc: "بێ بۆن و سەلامەت بۆ پێستی هەستیار.",
+        image: ""
+      }
+    ];
+
+    let cart = [];
+    let currentFilter = 'all';
+    let quizSelection = { type: '', goal: '' };
+
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      const filtered = currentFilter === 'all' ? products : products.filter(p => p.category === currentFilter);
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div class="card-img">
+            ${p.image ? `<img src="${p.image}" alt="${p.name}">` : `<span>وێنەی ${p.name}</span>`}
+          </div>
+          <div class="card-body">
+            <div class="card-cat">${p.categoryLabel}</div>
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="card-footer">
+              <span class="price">${p.price.toLocaleString()} د.ع</span>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ سەبەتە</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function filterProducts(cat, btn) {
+      currentFilter = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function addToCart(id) {
+      const item = cart.find(c => c.id === id);
+      if (item) {
+        item.qty++;
+      } else {
+        const prod = products.find(p => p.id === id);
+        cart.push({ ...prod, qty: 1 });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((sum, i) => sum + i.qty, 0);
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('cartTotal').textContent = total.toLocaleString() + ' د.ع';
+
+      const container = document.getElementById('cartItems');
+      if (cart.length === 0) {
+        container.innerHTML = '<p style="text-align:center;color:#6e5a61;padding:12px 0;">سەبەتەکەت بەتاڵە</p>';
+        return;
+      }
+      container.innerHTML = cart.map(i => `
+        <div class="cart-item">
+          <div>
+            <strong>${i.name}</strong><br>
+            <small>${(i.price * i.qty).toLocaleString()} د.ع</small>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <button class="qty-btn" onclick="changeQty(${i.id}, -1)">-</button>
+            <span>${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id}, 1)">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openCart() { document.getElementById('cartModal').classList.add('open'); }
+    function closeCart() { document.getElementById('cartModal').classList.remove('open'); }
+
+    function selectOpt(key, val, btn) {
+      quizSelection[key] = val;
+      btn.parentElement.querySelectorAll('.quiz-opt').forEach(b => b.classList.remove('selected'));
+      btn.classList.add('selected');
+    }
+
+    function showRecommendation() {
+      const res = document.getElementById('quizResult');
+      if (!quizSelection.type || !quizSelection.goal) {
+        res.style.display = 'block';
+        res.textContent = 'تکایە هەردوو پرسیارەکە هەڵبژێرە.';
+        return;
+      }
+      res.style.display = 'block';
+      res.textContent = `بۆ پێستی ${quizSelection.type} و ئامانجی ${quizSelection.goal}، پێشنیار دەکەین سێرۆمی ڕۆشنکەرەوە و شێدارکەرەوەی ڕۆژانەی Lune تاقی بکەیتەوە.`;
+    }
+
+    function sendToWhatsApp() {
+      if (cart.length === 0) { alert('سەرەتا کاڵایەک بخە ناو سەبەتە.'); return; }
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const pay = document.getElementById('payMethod').value;
+      const note = document.getElementById('custNote').value.trim();
+
+      if (!name || !phone || !address) {
+        alert('تکایە ناو، ژمارە مۆبایل و ناونیشان پڕبکەرەوە.');
+        return;
+      }
+
+      const itemsText = cart.map(i => `• ${i.name} (×${i.qty}) - ${(i.price * i.qty).toLocaleString()} د.ع`).join('\n');
+      const total = cart.reduce((sum, i) => sum + (i.price * i.qty), 0).toLocaleString();
+
+      let msg = `سڵاو Lune Beauty، داواکارییەکی نوێم هەیە:\n\n${itemsText}\n\nکۆی گشتی: ${total} د.ع\n\nناو: ${name}\nمۆبایل: ${phone}\nناونیشان: ${address}\nپارەدان: ${pay}`;
+      if (note) msg += `\nتێبینی: ${note}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank');
+    }
+
+    renderProducts();
+    updateCartUI();
+  </script>
 </body>
 </html>
